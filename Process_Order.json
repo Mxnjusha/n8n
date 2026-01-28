@@ -1,0 +1,684 @@
+{
+  "name": "Process Order",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "d1a61bdb-c38d-4864-8d4c-46301293bde6",
+      "name": "When clicking ‘Test workflow’",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        580,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "search",
+        "base": {
+          "__rl": true,
+          "value": "appiTioo18GVqQb8M",
+          "mode": "list",
+          "cachedResultName": "Pizza place",
+          "cachedResultUrl": "https://airtable.com/appiTioo18GVqQb8M"
+        },
+        "table": {
+          "__rl": true,
+          "value": "tblsvTbQOd4Jtd12L",
+          "mode": "list",
+          "cachedResultName": "Orders",
+          "cachedResultUrl": "https://airtable.com/appiTioo18GVqQb8M/tblsvTbQOd4Jtd12L"
+        },
+        "options": {}
+      },
+      "id": "d39dd48c-d742-4525-a61d-759f04882d8a",
+      "name": "Airtable",
+      "type": "n8n-nodes-base.airtable",
+      "typeVersion": 2.1,
+      "position": [
+        800,
+        300
+      ],
+      "credentials": {
+        "airtableTokenApi": {
+          "id": "aQflEAKcrzyAd9ia",
+          "name": "Airtable Personal Access Token account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "198eb8e2-5d16-4abf-8b37-e369e1def959",
+              "name": "id",
+              "value": "={{ $json.id }}",
+              "type": "string"
+            },
+            {
+              "id": "9da734a4-2230-4221-9d74-be59500b44b4",
+              "name": "Name",
+              "value": "={{ $json.Name.toUpperCase() }}",
+              "type": "string"
+            },
+            {
+              "id": "4050053a-63a8-4896-ae21-980bf809e778",
+              "name": "Pizza",
+              "value": "={{ $json.Pizza }}",
+              "type": "string"
+            },
+            {
+              "id": "031da91d-b436-4c7c-bd93-0926da452075",
+              "name": "Size",
+              "value": "={{ $json.Size }}",
+              "type": "string"
+            },
+            {
+              "id": "2c4f70e5-c39d-427c-8e4a-cbdea68745a0",
+              "name": "Summary",
+              "value": "=Order was processed",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "4d9650c8-5794-4678-80cf-8705141ca7f0",
+      "name": "Edit Fields",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1260,
+        500
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "upsert",
+        "base": {
+          "__rl": true,
+          "value": "appiTioo18GVqQb8M",
+          "mode": "list",
+          "cachedResultName": "Pizza place",
+          "cachedResultUrl": "https://airtable.com/appiTioo18GVqQb8M"
+        },
+        "table": {
+          "__rl": true,
+          "value": "tblsvTbQOd4Jtd12L",
+          "mode": "list",
+          "cachedResultName": "Orders",
+          "cachedResultUrl": "https://airtable.com/appiTioo18GVqQb8M/tblsvTbQOd4Jtd12L"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "id": "={{ $json.id }}",
+            "Name": "={{ $json.Name }}",
+            "Pizza": "={{ $json.Pizza }}",
+            "Size": "={{ $json.Size }}",
+            "Summary": "={{ $json.Summary }}"
+          },
+          "matchingColumns": [
+            "id"
+          ],
+          "schema": [
+            {
+              "id": "id",
+              "displayName": "id",
+              "required": false,
+              "defaultMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": true,
+              "removed": false
+            },
+            {
+              "id": "Name",
+              "displayName": "Name",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Pizza",
+              "displayName": "Pizza",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Size",
+              "displayName": "Size",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Summary",
+              "displayName": "Summary",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "7bad4bed-abf0-4ef2-97ca-3e7577dd9a89",
+      "name": "Airtable1",
+      "type": "n8n-nodes-base.airtable",
+      "typeVersion": 2.1,
+      "position": [
+        1480,
+        500
+      ],
+      "credentials": {
+        "airtableTokenApi": {
+          "id": "aQflEAKcrzyAd9ia",
+          "name": "Airtable Personal Access Token account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "198eb8e2-5d16-4abf-8b37-e369e1def959",
+              "name": "id",
+              "value": "={{ $json.id }}",
+              "type": "string"
+            },
+            {
+              "id": "9da734a4-2230-4221-9d74-be59500b44b4",
+              "name": "Name",
+              "value": "={{ $json.Name.toUpperCase() }}",
+              "type": "string"
+            },
+            {
+              "id": "4050053a-63a8-4896-ae21-980bf809e778",
+              "name": "Pizza",
+              "value": "={{ $json.Pizza }}",
+              "type": "string"
+            },
+            {
+              "id": "031da91d-b436-4c7c-bd93-0926da452075",
+              "name": "Size",
+              "value": "={{ $json.Size }}",
+              "type": "string"
+            },
+            {
+              "id": "2c4f70e5-c39d-427c-8e4a-cbdea68745a0",
+              "name": "Summary",
+              "value": "=Order was Cancelled",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "bcdf44c1-5a11-4196-916a-9aa868e4fd12",
+      "name": "Edit Fields1",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1260,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "upsert",
+        "base": {
+          "__rl": true,
+          "value": "appiTioo18GVqQb8M",
+          "mode": "list",
+          "cachedResultName": "Pizza place",
+          "cachedResultUrl": "https://airtable.com/appiTioo18GVqQb8M"
+        },
+        "table": {
+          "__rl": true,
+          "value": "tblsvTbQOd4Jtd12L",
+          "mode": "list",
+          "cachedResultName": "Orders",
+          "cachedResultUrl": "https://airtable.com/appiTioo18GVqQb8M/tblsvTbQOd4Jtd12L"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "id": "={{ $json.id }}",
+            "Name": "={{ $json.Name }}",
+            "Pizza": "={{ $json.Pizza }}",
+            "Size": "={{ $json.Size }}",
+            "Summary": "={{ $json.Summary }}"
+          },
+          "matchingColumns": [
+            "id"
+          ],
+          "schema": [
+            {
+              "id": "id",
+              "displayName": "id",
+              "required": false,
+              "defaultMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": true,
+              "removed": false
+            },
+            {
+              "id": "Name",
+              "displayName": "Name",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Pizza",
+              "displayName": "Pizza",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Size",
+              "displayName": "Size",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Summary",
+              "displayName": "Summary",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "933ebf9a-9bf3-4012-bce8-06a8ca1d7d78",
+      "name": "Airtable2",
+      "type": "n8n-nodes-base.airtable",
+      "typeVersion": 2.1,
+      "position": [
+        1480,
+        300
+      ],
+      "credentials": {
+        "airtableTokenApi": {
+          "id": "aQflEAKcrzyAd9ia",
+          "name": "Airtable Personal Access Token account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json.Size }}",
+                    "rightValue": "Small",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "Small"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "36261ea4-d4f6-4a72-b429-8b4253fccbdf",
+                    "leftValue": "={{ $json.Size }}",
+                    "rightValue": "Medium",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals",
+                      "name": "filter.operator.equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "Medium"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "45167c93-621e-4950-b0bf-f6fb0de27000",
+                    "leftValue": "={{ $json.Size }}",
+                    "rightValue": "Large",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals",
+                      "name": "filter.operator.equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "Large"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "6aa37ced-8b03-4867-b408-a276e349365d",
+      "name": "Switch",
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.2,
+      "position": [
+        1020,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "198eb8e2-5d16-4abf-8b37-e369e1def959",
+              "name": "id",
+              "value": "={{ $json.id }}",
+              "type": "string"
+            },
+            {
+              "id": "9da734a4-2230-4221-9d74-be59500b44b4",
+              "name": "Name",
+              "value": "={{ $json.Name.toUpperCase() }}",
+              "type": "string"
+            },
+            {
+              "id": "4050053a-63a8-4896-ae21-980bf809e778",
+              "name": "Pizza",
+              "value": "={{ $json.Pizza }}",
+              "type": "string"
+            },
+            {
+              "id": "031da91d-b436-4c7c-bd93-0926da452075",
+              "name": "Size",
+              "value": "={{ $json.Size }}",
+              "type": "string"
+            },
+            {
+              "id": "2c4f70e5-c39d-427c-8e4a-cbdea68745a0",
+              "name": "Summary",
+              "value": "=Processing the order",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "9269ef3c-2594-4f95-babc-32da6a4e03e5",
+      "name": "Edit Fields2",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1260,
+        120
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "upsert",
+        "base": {
+          "__rl": true,
+          "value": "appiTioo18GVqQb8M",
+          "mode": "list",
+          "cachedResultName": "Pizza place",
+          "cachedResultUrl": "https://airtable.com/appiTioo18GVqQb8M"
+        },
+        "table": {
+          "__rl": true,
+          "value": "tblsvTbQOd4Jtd12L",
+          "mode": "list",
+          "cachedResultName": "Orders",
+          "cachedResultUrl": "https://airtable.com/appiTioo18GVqQb8M/tblsvTbQOd4Jtd12L"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "id": "={{ $json.id }}",
+            "Name": "={{ $json.Name }}",
+            "Pizza": "={{ $json.Pizza }}",
+            "Size": "={{ $json.Size }}",
+            "Summary": "={{ $json.Summary }}"
+          },
+          "matchingColumns": [
+            "id"
+          ],
+          "schema": [
+            {
+              "id": "id",
+              "displayName": "id",
+              "required": false,
+              "defaultMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": true,
+              "removed": false
+            },
+            {
+              "id": "Name",
+              "displayName": "Name",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Pizza",
+              "displayName": "Pizza",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Size",
+              "displayName": "Size",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Summary",
+              "displayName": "Summary",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "64e701be-5d12-4ee3-ada3-74c85a7fdaff",
+      "name": "Airtable3",
+      "type": "n8n-nodes-base.airtable",
+      "typeVersion": 2.1,
+      "position": [
+        1480,
+        120
+      ],
+      "credentials": {
+        "airtableTokenApi": {
+          "id": "aQflEAKcrzyAd9ia",
+          "name": "Airtable Personal Access Token account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When clicking ‘Test workflow’": {
+      "main": [
+        [
+          {
+            "node": "Airtable",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Airtable": {
+      "main": [
+        [
+          {
+            "node": "Switch",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields": {
+      "main": [
+        [
+          {
+            "node": "Airtable1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields1": {
+      "main": [
+        [
+          {
+            "node": "Airtable2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Switch": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields2",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Edit Fields1",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Edit Fields",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields2": {
+      "main": [
+        [
+          {
+            "node": "Airtable3",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "5674a47c-50ff-4edb-8789-0ea89c9ebeb8",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "28ae1df1034409cc29e5617b4d027d8ca03c336e38d593368d8688097447c9a9"
+  },
+  "id": "TSaQUKKBgkWUZafi",
+  "tags": []
+}
